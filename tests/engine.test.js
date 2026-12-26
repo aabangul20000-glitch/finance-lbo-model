@@ -140,3 +140,21 @@ test('swept debt pays its prepayment premium', () => {
   for (const y of r.years) near(y.premium, y.tranches[2].sweep * 0.02, 1e-6);
   checkIntegrity(r, 'premium');
 });
+
+test('scorecard rates strong, weak and broken deals', () => {
+  const insights = require('../insights.js');
+  const find = (t, name) => t.items.find(i => i.name === name);
+  for (const p of Object.values(L.presets()))
+    for (const s of ['base', 'upside', 'downside']) {
+      const t = insights(p.inputs, L.run(p.inputs, s), L.run(p.inputs, 'downside'));
+      for (const i of [...t.items, ...t.lessons]) {
+        assert.ok(['good', 'ok', 'bad'].includes(i.rating));
+        assert.ok(!/NaN|undefined|Infinity/.test(JSON.stringify(i)), JSON.stringify(i));
+      }
+    }
+  const i = L.baseDeal();
+  assert.equal(find(insights(i, L.run(i, 'upside')), 'Gross IRR').rating, 'good');
+  assert.equal(find(insights(i, L.run(i, 'downside')), 'Gross IRR').rating, 'bad');
+  i.debt.tlb.x = 20;
+  assert.equal(insights(i, L.run(i)).lessons[0].rating, 'bad');
+});

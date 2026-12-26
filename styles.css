@@ -1,10 +1,10 @@
 :root {
   --bg: #f6f7f9; --panel: #fff; --ink: #14181f; --muted: #5d6675; --line: #dfe3ea;
-  --accent: #14396b; --input: #0b50c8; --good: #157347; --bad: #b42318; --soft: #eef2f8;
+  --accent: #14396b; --input: #0b50c8; --good: #157347; --bad: #b42318; --warn: #8a5a00; --soft: #eef2f8;
 }
 @media (prefers-color-scheme: dark) {
   :root { --bg: #0e1116; --panel: #161b22; --ink: #e8ebf0; --muted: #9aa4b2; --line: #2a313c;
-    --accent: #7ea6e0; --input: #8ab4ff; --good: #4cc38a; --bad: #ff7b72; --soft: #1d2430; }
+    --accent: #7ea6e0; --input: #8ab4ff; --good: #4cc38a; --bad: #ff7b72; --warn: #e3b341; --soft: #1d2430; }
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
@@ -65,6 +65,12 @@ svg text { fill: var(--ink); font-size: 11px; }
 .check.bad { color: var(--bad); }
 .guide p, .guide li { max-width: 75ch; }
 footer { padding: 4px 20px 20px; color: var(--muted); font-size: 12px; }
+
+.lesson { border-left: 4px solid var(--line); padding: 6px 0 6px 12px; margin-bottom: 12px; }
+.lesson p { margin: 4px 0 0; max-width: 75ch; }
+.lesson.good { border-color: var(--good); } .lesson.bad { border-color: var(--bad); } .lesson.ok { border-color: var(--warn); }
+.badge { font-size: 12px; font-weight: 700; margin-right: 6px; }
+.badge.good { color: var(--good); } .badge.bad { color: var(--bad); } .badge.ok { color: var(--warn); }
 
 @media (max-width: 860px) {
   main { grid-template-columns: minmax(0, 1fr); padding: 14px 16px; }

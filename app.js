@@ -236,6 +236,17 @@
         ])) + card('Where the value comes from ($m)', bridgeChart(r)) + '</div>';
     },
 
+    learn(r) {
+      const t = L.insights(inp, r, L.run(inp, 'downside'));
+      const badge = v => `<span class="badge ${v}">${{ good: '✓ Good', ok: '! Borderline', bad: '✗ Bad' }[v]}</span>`;
+      const block = (rating, title, text, rule) => `<div class="lesson ${rating}">${badge(rating)} <b>${title}</b><p>${text}</p>${rule ? '<p class="hint">' + rule + '</p>' : ''}</div>`;
+      const count = v => t.items.filter(i => i.rating === v).length;
+      return card('What the combination tells you', t.lessons.map(l => block(l.rating, l.title, l.text)).join('') || '<p>No special pattern in this case.</p>') +
+        card('Metric by metric: ' + count('good') + ' good, ' + count('ok') + ' borderline, ' + count('bad') + ' bad',
+          t.items.map(i => block(i.rating, i.name + ': ' + i.value, i.why, i.rule)).join('')) +
+        card('', '<p class="hint">These are common rules of thumb for learning, not fixed standards. What counts as good varies by industry, interest rates and fund. Change an assumption and watch the ratings move.</p>');
+    },
+
     operating(r) {
       const H = 7, head = ['Assumption (' + cap(inp.scenario) + ')'].concat(Array.from({ length: H }, (_, i) => 'Year ' + (i + 1)));
       const sc = 'scenarios.$.';
@@ -360,6 +371,7 @@
         <ol>
           <li>Pick a deal type at the top, then a scenario.</li>
           <li>Edit assumptions on the left and year-by-year drivers on the Operating model tab.</li>
+          <li>Open <b>Good or bad?</b> to see each result rated and explained.</li>
           <li>Read IRR and MOIC at the top. Use Returns to see what drives them and how much you could pay.</li>
           <li>Copy link saves your exact case into the address. Your last case is also remembered in this browser.</li>
         </ol>

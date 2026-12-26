@@ -20,6 +20,7 @@ Pages on a free GitHub plan needs a public repository.
 - Downside, base and upside cases side by side
 - Add-on acquisitions, cost savings, dividend recap, management rollover and incentive pool
 - Gross and illustrative net IRR and MOIC, value creation bridge, exit timing, maximum purchase price, sensitivity tables
+- A "Good or bad?" tab that rates each result and explains why
 - A paper LBO drill for practice
 - Saves your case in the browser, shares it as a link, exports CSV
 
@@ -29,6 +30,7 @@ Pages on a free GitHub plan needs a public repository.
 |---|---|
 | `engine.js` | All the maths, no interface code |
 | `app.js` | The interface |
+| `insights.js` | Rating rules and explanations (edit thresholds here) |
 | `index.html`, `styles.css` | Page and styling |
 | `tests/engine.test.js` | Checks, run with `node --test tests/engine.test.js` |
 
