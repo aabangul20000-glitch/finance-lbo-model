@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LBO Model</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>LBO Model</h1>
+    <div class="controls">
+      <label>Deal <select id="preset"></select></label>
+      <div class="seg" id="scenarios" role="group" aria-label="Scenario">
+        <button data-s="downside">Downside</button><button data-s="base">Base</button><button data-s="upside">Upside</button>
+      </div>
+      <button id="share">Copy link</button>
+      <button id="export">Export CSV</button>
+      <button id="reset">Reset</button>
+    </div>
+  </header>
+
+  <section id="kpis" aria-live="polite"></section>
+  <div id="alerts"></div>
+
+  <main>
+    <aside id="inputs" aria-label="Assumptions"></aside>
+    <div class="work">
+      <nav id="tabs">
+        <button data-tab="overview">Overview</button>
+        <button data-tab="operating">Operating model</button>
+        <button data-tab="statements">Statements</button>
+        <button data-tab="debt">Debt</button>
+        <button data-tab="returns">Returns</button>
+        <button data-tab="practice">Practice</button>
+        <button data-tab="guide">Guide</button>
+      </nav>
+      <div id="view"></div>
+    </div>
+  </main>
+
+  <footer>A practice tool with illustrative assumptions. $ in millions. Not investment advice.</footer>
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
